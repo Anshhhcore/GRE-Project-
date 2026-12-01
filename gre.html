@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRE Difficulty Ranking System</title>
+    <link rel="stylesheet" href="gre.css">
+</head>
+
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>GRE Question Difficulty Ranking</h1>
+            <p class="subtitle">Dynamic difficulty convergence across 120 questions and 1,000 simulated candidates</p>
+        </header>
+
+        <!-- Summary Statistics -->
+        <section class="stats-grid" aria-label="Summary statistics">
+            <div class="stat-card">
+                <span class="stat-label">Total Questions</span>
+                <strong class="stat-value" id="totalCount">0</strong>
+            </div>
+            <div class="stat-card stat-easy">
+                <span class="stat-label">Easy</span>
+                <strong class="stat-value" id="easyCount">0</strong>
+            </div>
+            <div class="stat-card stat-medium">
+                <span class="stat-label">Medium</span>
+                <strong class="stat-value" id="mediumCount">0</strong>
+            </div>
+            <div class="stat-card stat-hard">
+                <span class="stat-label">Hard</span>
+                <strong class="stat-value" id="hardCount">0</strong>
+            </div>
+        </section>
+
+        <!-- Filter and Search Controls -->
+        <section class="controls" aria-label="Filter and search questions">
+            <div class="filter-group" role="group" aria-label="Filter by difficulty">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="easy">Easy</button>
+                <button type="button" class="filter-btn" data-filter="medium">Medium</button>
+                <button type="button" class="filter-btn" data-filter="hard">Hard</button>
+            </div>
+
+            <div class="action-group">
+                <input type="search" id="searchInput" class="search-input" placeholder="Search Question ID..." aria-label="Search Question ID">
+                <button type="button" id="reloadBtn" class="primary-btn">Reload Data</button>
+            </div>
+        </section>
+
+        <!-- Status / Error Message -->
+        <div id="statusMessage" class="status-message" hidden role="status"></div>
+
+        <!-- Question Difficulty Table -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col" data-sort="id" class="sortable">ID</th>
+                        <th scope="col" data-sort="accuracy" class="sortable">Accuracy (%)</th>
+                        <th scope="col" data-sort="avgTime" class="sortable">Avg Time</th>
+                        <th scope="col" data-sort="complexity" class="sortable">Complexity</th>
+                        <th scope="col" data-sort="score" class="sortable">Score</th>
+                        <th scope="col" data-sort="difficulty" class="sortable">Difficulty</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
